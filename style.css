@@ -386,3 +386,27 @@ h3 {
 .list-footer div {
     padding: 0.3rem;
 }
+
+.bios-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.bio {
+    background-color: #C3C7CB;
+    padding: 1rem;
+}
+
+.bio h4 {
+    font-family: Impact;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    padding-bottom: 0.8rem;
+}
+
+.bio p {
+    border-top: 1px solid white;
+    margin: 0;
+    padding-top: 0.8rem;
+}
