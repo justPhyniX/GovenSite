@@ -6,13 +6,15 @@
         <link rel="stylesheet" href="style.css">
         <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
-        <script src="/scripts/ApiService.js" defer></script>
+        <script src="/scripts/apiService.js" defer></script>
         <script src="/scripts/weather.js" defer></script>
+        <script src="/scripts/discography.js" defer></script>
 
         <title>Goven</title>
     </head>
     <body>
         <div id="content">
+
             <div id="top-bar">
                 <div id="window-name">
                     <img id="goven-icon" src="/assets/icons/goven-icon.png" alt="G">
@@ -24,6 +26,7 @@
                     <button class="elevated button-sizing center button-wrap"><img src="/assets/icons/close-tab.png" alt="close"></button>
                 </div>
             </div>
+
             <marquee style="color: #00FF40; font-size: 1.5rem; font-weight: bold;" class="courier-new">
                 Welcome to Goven <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
                 Blemi$ season <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
@@ -36,11 +39,13 @@
                 Athens Greece - EST. 2019 <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
                 Y2K compliant
             </marquee>
+
             <div id="main">
                 <div id="weather-wrap">
                     <img id="weather-icon" style="width: 30px; height: auto; flex-shrink: 0;" src="" alt="">
-                    <span id="weather-temp" class="white sora" style="font-size: 1.5rem;"></span>
+                    <span id="weather-temp" class="white sora" style="font-size: 1.5rem;">-</span>
                 </div>
+
                 <div id="banner">
                     <img style="width: 100%;" src="/assets/banner.gif" alt="goven">
                     <div id="sub-banner">
@@ -51,19 +56,143 @@
                         <a id="join-button" href="https://discord.com/invite/xXHGtCu6e8">JOIN NOW</a>
                     </div>
                 </div>
-                <div id="discography">
+
+                <div class="segment">
                     <div class="segment-title">
                         <h2 style="background-color: #FFD900;">DISCOGRAPHY</h2>
                         <h4 class="white">RELEASES - BLEMI$</h4>
                     </div>
-                    <div class="song-display elevated">
-                        <img src="" alt="" id="blemis-cover">
-                        <div class="metadata">
-                            <div class="metadata-text">
 
+                    <div class="song-display elevated">
+                        <img style="height: 15rem;" id="Blemis-cover">
+                        <div class="metadata">
+                            <div class="latest-text">
+                                <div class="latest-top-wrap">
+                                    <div class="latest-title">
+                                        <div id="Blemis-metadata-name" style="font-size: 2rem;"></div>
+                                        <div style="color: rgba(0, 0, 0, 0.5); font-size: 1.3rem;">Latest Release</div>
+                                    </div>
+                                    <img class="spotify-logo" src="/assets/icons/spotify-logo.svg" alt="spotify logo">
+                                </div>
+                                <div class="latest-bottom-wrap">
+                                    <div style="font-weight: bold;" id="Blemis-metadata-artist"></div>
+                                    <span style="font-weight: bolder;">·</span>
+                                    <div id="Blemis-metadata-date"></div>
+                                    <span style="font-weight: bolder;">·</span>
+                                    <div id="Blemis-metadata-type"></div>
+                                </div>
                             </div>
-                            
+                            <div class="media-controls">
+                                <div class="player">
+                                    <a id="Blemis-link" class="spotify-button tahoma">
+                                        <img height="20px" src="/assets/icons/play-arrow.svg" alt="play arrow">
+                                        <span style="font-weight: bold;">PLAY</span>
+                                    </a>
+                                    <span class="white source" style="display: flex; align-items: center;">
+                                        [=============================================================]
+                                    </span>
+                                    <span class="white source fake-progress">
+                                        0:00 / 2:00
+                                    </span>
+                                </div>
+                                <div class="media-buttons tahoma">
+                                    <a href="https://www.youtube.com/@BLEMI5">YOUTUBE</a>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="list-wrap">
+                        <h4 class="white" style="font-family: Impact; font-size: 1.5rem;">Full Catalogue</h4>
+                        <div class="discography-list elevated">
+                            <div class="list-top-bar white tahoma">
+                                Notepad - catalog.txt
+                            </div>
+                            <div class="list-headers tahoma" style="font-weight: bold;">
+                                <p>#</p>
+                                <p style="border-left: 1px solid;">Title</p>
+                                <p style="border-left: 1px solid;">Type</p>
+                                <p style="border-left: 1px solid;">Year</p>
+                            </div>
+                            <div class="list-items" id="Blemis-discography-items"></div>
+                            <div id="Blemis-list-footer" class="list-footer tahoma"></div>
+                        </div>
+                    </div>
+
+                    <div class="segment-title">
+                        <div class="divider"></div>
+                        <h4 class="white">RELEASES - PhyniX</h4>
+                    </div>
+
+                    <div class="song-display elevated">
+                        <img style="height: 15rem;" id="PhyniX-cover">
+                        <div class="metadata">
+                            <div class="latest-text">
+                                <div class="latest-top-wrap">
+                                    <div class="latest-title">
+                                        <div id="PhyniX-metadata-name" style="font-size: 2rem;"></div>
+                                        <div style="color: rgba(0, 0, 0, 0.5); font-size: 1.3rem;">Latest Release</div>
+                                    </div>
+                                    <img class="spotify-logo" src="/assets/icons/spotify-logo.svg" alt="spotify logo">
+                                </div>
+                                <div class="latest-bottom-wrap">
+                                    <div style="font-weight: bold;" id="PhyniX-metadata-artist"></div>
+                                    <span style="font-weight: bolder;">·</span>
+                                    <div id="PhyniX-metadata-date"></div>
+                                    <span style="font-weight: bolder;">·</span>
+                                    <div id="PhyniX-metadata-type"></div>
+                                </div>
+                            </div>
+                            <div class="media-controls">
+                                <div class="player">
+                                    <a id="PhyniX-link" class="spotify-button tahoma">
+                                        <img height="20px" src="/assets/icons/play-arrow.svg" alt="play arrow">
+                                        <span style="font-weight: bold;">PLAY</span>
+                                    </a>
+                                    <span class="white source" style="display: flex; align-items: center;">
+                                        [=============================================================]
+                                    </span>
+                                    <span class="white source fake-progress">
+                                        0:00 / 3:57
+                                    </span>
+                                </div>
+                                <div class="media-buttons tahoma">
+                                    <a href="https://www.youtube.com/@PhyniX_Music">YOUTUBE</a>
+                                    <a href="https://soundcloud.com/phynix_music">SOUNDCLOUD</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-wrap">
+                        <h4 class="white" style="font-family: Impact; font-size: 1.5rem;">Full Catalogue</h4>
+                        <div class="discography-list elevated">
+                            <div class="list-top-bar white tahoma">
+                                Notepad - catalog.txt
+                            </div>
+                            <div class="list-headers tahoma" style="font-weight: bold;">
+                                <p>#</p>
+                                <p style="border-left: 1px solid;">Title</p>
+                                <p style="border-left: 1px solid;">Type</p>
+                                <p style="border-left: 1px solid;">Year</p>
+                            </div>
+                            <div class="list-items" id="PhyniX-discography-items"></div>
+                            <div id="PhyniX-list-footer" class="list-footer tahoma"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="segment">
+                    <div class="segment-title">
+                        <h2 style="background-color: #FF2D95;">PESS KIT</h2>
+                        <h4 class="white">The Bios</h4>
+                    </div>
+                </div>
+
+                <div class="segment">
+                    <div class="segment-title">
+                        <h2 style="background-color: #00FFFF;">GUESTBOOK</h2>
+                        <h4 class="white">Sign it (or don't)</h4>
                     </div>
                 </div>
             </div>

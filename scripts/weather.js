@@ -19,17 +19,17 @@ async function updateWeather() {
 function mapWeatherIcon(condition, is_day) {
     switch (condition) {
         case "sunny/clear":
-            return is_day == 1
+            return is_day === 1
             ? "/assets/icons/weather/day/sunny-loop.svg"
-            : "/assets/icons/weather/day/sunny-loop.svg"
+            : "/assets/icons/weather/night/clear-loop.svg"
         case "partly cloudy":
-            return is_day == 1
-            ? "/assets/icons/weather/day/partly-cloudy-loop.svg"
-            : "/assets/icons/weather/night/partly-cloudy-loop.svg"
+            return is_day === 1
+            ? "/assets/icons/weather/day/partly-cloudy-day.svg"
+            : "/assets/icons/weather/night/partly-cloudy-night.svg"
         case "cloudy":
             return "/assets/icons/weather/cloudy-loop.svg"
         case "mist/fog":
-            return "/assets/icons/weather/mist-loop.svg"
+            return "/assets/icons/weather/fog.svg"
         case "rain":
             return "/assets/icons/weather/rain.svg"
         case "snow":

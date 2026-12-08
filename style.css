@@ -1,8 +1,6 @@
 body {
     background-color: #001529;
     margin: 0;
-    padding: 0 30rem;
-
     display: flex;
     flex-direction: column;
 }
@@ -51,6 +49,11 @@ h3 {
     align-items: center;
 }
 
+.divider {
+    border-top: 2px dashed rgba(255, 255, 255, 0.5);
+    padding-bottom: 1.5rem;
+}
+
 #goven-icon {
     height: 16px;
 }
@@ -61,9 +64,19 @@ h3 {
     border-left-color: white;
 }
 
+.lowered {
+    border: 2px solid #6E7378;
+    border-bottom-color: white;
+    border-right-color: white;
+}
+
 #content {
     border: 2px solid #c9b2ff7e;
     background-color: black;
+    overflow: hidden;
+    box-sizing: border-box;
+    max-width: 70rem;
+    margin: 0 auto;
 }
 
 #top-bar {
@@ -155,8 +168,18 @@ h3 {
     border-bottom: 0.3rem solid rgba(0, 0, 0, 0.3);
 }
 
-#discography {
+#join-button:hover {
+    background-color: #636cec;
+}
+
+#join-button:active {
+    border-top: 0.3rem solid black;
+    border-bottom: 0;
+}
+
+.segment {
     border-top: 2px dashed rgba(255, 255, 255, 0.5);
+    margin-bottom: 1.5rem;
 }
 
 .segment-title {
@@ -186,10 +209,180 @@ h3 {
 .song-display {
     display: flex;
     background-color: #C3C7CB;
-    padding: 8rem;
+    padding: 1rem;
+    gap: 1rem;
 }
 
 .metadata {
     display: flex;
     flex-direction: column;
+    width: 100%;
+}
+
+.latest-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.latest-top-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.latest-title {
+    font-family: Impact;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.4rem;
+    width: 100%;
+}
+
+.spotify-logo {
+    height: 2.5rem;
+}
+
+.latest-bottom-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.2rem;
+    font-family: "Source Sans", sans-serif;
+}
+
+.media-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    gap: 0.5rem;
+}
+
+.player {
+    display: flex;
+    flex-direction: row;
+    padding: 0.8rem;
+    background-color: black;
+    width: 100%;
+    box-sizing: border-box;
+    height: fit-content;
+    justify-content: space-between;
+}
+
+.spotify-button {
+    display: flex;
+    align-items: center;
+    background-color: #C3C7CB;
+    padding: 0.5rem;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.5);
+    text-decoration: none;
+    color: black;
+}
+
+.spotify-button:hover {
+    background-color: #d1d4d8;
+}
+
+.spotify-button:active {
+    border-top: 3px solid black;
+    border-bottom: 0;
+}
+
+.fake-progress {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.media-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.media-buttons a {
+    text-decoration: none;
+    background: linear-gradient(to bottom, white, #C3C7CB);
+    padding: 0.4rem;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.3);
+    color: black;
+    font-weight: bold;
+}
+
+.media-buttons a:hover {
+    background: linear-gradient(to bottom, white, #d1d4d8);
+}
+
+.media-buttons a:active {
+    border-top: 3px solid #C3C7CB;
+    border-bottom: 0;
+}
+
+.list-wrap {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+}
+
+.discography-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.3rem;
+}
+
+.list-top-bar {
+    background: linear-gradient(to right, #08246B, #A5CBF7);
+    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.list-headers {
+    background: linear-gradient(to bottom, white, #B0B5BB);
+    display: grid;
+    grid-template-columns: 0.2fr 3fr 1fr 0.3fr;
+}
+
+.list-headers p {
+    margin: 0;
+    padding: 0.5rem;
+}
+
+.list-items a {
+    display: grid;
+    grid-template-columns: 0.2fr 3fr 1fr 0.3fr;
+    background: white;
+    text-decoration: none;
+    color: black;
+}
+
+.list-items a p {
+    margin: 0;
+    padding: 0.8rem 0.5rem;
+}
+
+.list-items a:nth-child(even) {
+    background: #E6E6E6;
+}
+
+.list-items a:nth-child(odd) {
+    background: #D3D3D3;
+}
+
+.list-items a:hover {
+    background-color: #c0c0c0
+}
+
+.list-footer {
+    background-color: #C3C7CB;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    font-size: 0.8rem;
+}
+
+.list-footer div {
+    padding: 0.3rem;
 }
