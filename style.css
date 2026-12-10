@@ -410,3 +410,61 @@ h3 {
     margin: 0;
     padding-top: 0.8rem;
 }
+
+.form-wrap {
+    display: flex;
+    flex-direction: column;
+    background-color: #C3C7CB;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+#name-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 0.3rem;
+}
+
+#message-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 0.3rem;
+}
+
+#guestbook-name {
+    font-size: 1rem;
+    padding: 0.5rem;
+}
+
+#guestbook-message {
+    height: 8rem;
+    font-size: 1rem;
+    padding: 0.5rem;
+    resize: none;
+}
+
+#guestbook-name:focus,
+#guestbook-message:focus {
+    outline: none;
+}
+
+#guestbook-button {
+    background-color: #C3C7CB;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.5rem;
+    width: fit-content;
+}
+
+#guestbook-button:hover {
+    background-color: #d1d4d8;
+}
+
+#guestbook-button:active {
+    background-color: #d1d4d8;
+    border: 2px solid #6E7378;
+    border-bottom-color: white;
+    border-right-color: white;
+}

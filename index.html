@@ -9,6 +9,7 @@
         <script src="/scripts/apiService.js" defer></script>
         <script src="/scripts/weather.js" defer></script>
         <script src="/scripts/discography.js" defer></script>
+        <script src="/scripts/comments.js" defer></script>
 
         <title>Goven</title>
     </head>
@@ -184,7 +185,7 @@
 
                 <div class="segment">
                     <div class="segment-title">
-                        <h2 style="background-color: #FF2D95;">PESS KIT</h2>
+                        <h2 style="background-color: #FF2D95;">PRESS KIT</h2>
                         <h4 class="white">The Bios</h4>
                     </div>
                     <div class="bios-wrap">
@@ -218,6 +219,25 @@
                     <div class="segment-title">
                         <h2 style="background-color: #00FFFF;">GUESTBOOK</h2>
                         <h4 class="white">Sign it (or don't)</h4>
+                    </div>
+                    <div class="guestbook elevated">
+                        <form class="form-wrap">
+                            <div id="name-wrap">
+                                <h4 class="tahoma" style="font-weight: bold;">Name</h4>
+                                <input name="Name" id="guestbook-name" class="lowered courier-new"
+                                    placeholder="anonymous"
+                                    maxlength="50"
+                                    title="Name contains unsupported characters"></input>
+                            </div>
+                            <div id="message-wrap">
+                                <h4 class="tahoma" style="font-weight: bold;">Message</h4>
+                                <textarea name="Comment" id="guestbook-message" class="lowered courier-new"
+                                    placeholder="write something, anything, why not"
+                                    required maxlength="500"
+                                    title="Comment contains unsupported characters"></textarea>
+                            </div>
+                            <button type="submit" id="guestbook-button" class="elevated tahoma">SIGN GUESTBOOK</button>
+                        </form>
                     </div>
                 </div>
             </div>
