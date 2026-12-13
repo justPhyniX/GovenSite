@@ -204,7 +204,7 @@
                         <div class="bio elevated">
                             <h4>PhyniX - Dev / Artist</h4>
                             <p class="courier-new">
-                                By day, he writes code;
+                                By day, he writes code,
                                 by night, he drops dirty basslines.
                                 Fueling his deep devotion to the GOVEN Discord server,
                                 PhyniX worked tirelessly around the clock to bring
@@ -221,23 +221,31 @@
                         <h4 class="white">Sign it (or don't)</h4>
                     </div>
                     <div class="guestbook elevated">
-                        <form class="form-wrap">
-                            <div id="name-wrap">
-                                <h4 class="tahoma" style="font-weight: bold;">Name</h4>
-                                <input name="Name" id="guestbook-name" class="lowered courier-new"
-                                    placeholder="anonymous"
-                                    maxlength="50"
-                                    title="Name contains unsupported characters"></input>
-                            </div>
-                            <div id="message-wrap">
-                                <h4 class="tahoma" style="font-weight: bold;">Message</h4>
-                                <textarea name="Comment" id="guestbook-message" class="lowered courier-new"
-                                    placeholder="write something, anything, why not"
-                                    required maxlength="500"
-                                    title="Comment contains unsupported characters"></textarea>
-                            </div>
-                            <button type="submit" id="guestbook-button" class="elevated tahoma">SIGN GUESTBOOK</button>
-                        </form>
+                        <div class="form-wrap">
+                            <form class="form-section">
+                                <div id="name-wrap">
+                                    <h4 class="tahoma" style="font-weight: bold;">Name</h4>
+                                    <input name="Name" id="guestbook-name" class="lowered courier-new"
+                                        placeholder="anonymous"
+                                        maxlength="50"
+                                        title="Name contains unsupported characters"></input>
+                                </div>
+                                <div id="message-wrap">
+                                    <h4 class="tahoma" style="font-weight: bold;">Message</h4>
+                                    <textarea name="Comment" id="guestbook-message" class="lowered courier-new"
+                                        placeholder="write something, anything, why not"
+                                        required maxlength="500"
+                                        title="Comment contains unsupported characters"></textarea>
+                                </div>
+                                <button type="submit" id="guestbook-button" class="elevated tahoma">
+                                    SIGN GUESTBOOK
+                                </button>
+                                <div class="error-message tahoma">
+                                    Test error message here
+                                </div>
+                            </form>
+                            <div id="comment-section"></div>
+                        </div>
                     </div>
                 </div>
             </div>

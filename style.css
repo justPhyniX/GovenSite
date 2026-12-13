@@ -412,11 +412,16 @@ h3 {
 }
 
 .form-wrap {
+    background-color: #C3C7CB;
+    padding: 1rem;
+}
+
+.form-section {
     display: flex;
     flex-direction: column;
-    background-color: #C3C7CB;
     gap: 1rem;
-    padding: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    padding-bottom: 1rem;
 }
 
 #name-wrap {
@@ -467,4 +472,37 @@ h3 {
     border: 2px solid #6E7378;
     border-bottom-color: white;
     border-right-color: white;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9rem;
+
+}
+
+#comment-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid white;
+    padding-top: 1rem;
+}
+
+.comment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dotted rgba(0, 0, 0, 0.15);
+}
+
+.comment:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.comment-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
 }
