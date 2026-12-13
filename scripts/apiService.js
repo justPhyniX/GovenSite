@@ -33,7 +33,7 @@ async function getComments() {
     let response = await fetch(`${config.apiBaseUrl}/api/GetComments`);
 
     if(!response.ok) {
-        throw new Error('Failed to fetch comments data'); // needs to retrieve api error message
+        throw new Error('Failed to fetch comments data');
     }
 
     return await response.json();
@@ -50,6 +50,7 @@ async function postComment({ name, comment }) {
     });
 
     if(!response.ok) {
-        throw new Error('Failed to post comment'); // needs to retrieve api error message
+        const errorBody = await response.json();
+        throw new Error(errorBody.error);
     }
 }

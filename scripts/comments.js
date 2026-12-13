@@ -1,23 +1,30 @@
-const form = document.querySelector(".form-section");
+const form = document.getElementById("form-section");
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    form.querySelector(".error-message")?.remove();
 
+    const commentSection = document.getElementById("comment-section");
     const data = new FormData(form);
-    const name  = data.get("Name").toString().trim();
+    const name  = String(data.get("Name") ?? "").trim() || "anon";
     const comment = data.get("Comment").toString().trim();
-
+    
     try {
-        await postComment({ //check for better validation
+        await postComment({
             name: name,
             comment: comment
         })
-        form.reset();
 
         updateCommentSection();
+        commentSection.scrollTo({ top: 0, behavior: "smooth" });
+        form.reset();
     }
     catch (ex) {
-        console.error("Error posting comment:", ex);
+        const errorMessage = document.createElement("div");
+        errorMessage.textContent = ex.message;
+        errorMessage.className = "error-message tahoma";
+
+        form.append(errorMessage);
     }
 })
 
@@ -26,6 +33,7 @@ async function updateCommentSection() {
         const comments = await getComments();
     
         const commentSection = document.getElementById("comment-section");
+        commentSection.replaceChildren();
     
         comments.forEach(comment => {
             const item = document.createElement("div");
