@@ -2,7 +2,7 @@ async function updateDiscography(artist) {
     try {
         const discography = await getDiscography(artist);
 
-        const cover = discography[0].images[1].url
+        const cover = discography[0].images[1].url;
         const name = discography[0].name;
         const artistName = discography[0].artists[0].name;
         const releaseDate = discography[0].release_date.slice(0, 4);
@@ -21,7 +21,7 @@ async function updateDiscography(artist) {
         
         listDiscography.forEach((album, index) => {
             const item = document.createElement("a");
-            item.className = "list-item courier-new"
+            item.className = "list-item courier-new";
             item.href = album.external_urls.spotify;
             
             const number = document.createElement("p");
@@ -32,14 +32,14 @@ async function updateDiscography(artist) {
             title.style.borderLeft = "1px rgba(0, 0, 0, 0.5) solid";
 
             const type = document.createElement("p");
-            type.textContent = album.album_type
+            type.textContent = album.album_type;
             type.style.borderLeft = "1px rgba(0, 0, 0, 0.5) solid";
 
             const year = document.createElement("p");
             year.textContent = album.release_date.slice(0,4);
             year.style.borderLeft = "1px rgba(0, 0, 0, 0.5) solid";
             
-            item.append(number, title, type, year)
+            item.append(number, title, type, year);
             listContainer.append(item);
         });
 

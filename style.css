@@ -71,7 +71,8 @@ h3 {
 }
 
 #content {
-    border: 2px solid #c9b2ff7e;
+    border-left: 2px solid #c9b2ff7e;
+    border-right: 2px solid #c9b2ff7e;
     background-color: black;
     overflow: hidden;
     box-sizing: border-box;
@@ -409,4 +410,103 @@ h3 {
     border-top: 1px solid white;
     margin: 0;
     padding-top: 0.8rem;
+}
+
+.form-wrap {
+    background-color: #C3C7CB;
+    padding: 1rem;
+}
+
+#form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    padding-bottom: 1rem;
+}
+
+#name-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 0.3rem;
+}
+
+#message-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 0.3rem;
+}
+
+#guestbook-name {
+    font-size: 1rem;
+    padding: 0.5rem;
+}
+
+#guestbook-message {
+    height: 8rem;
+    font-size: 1rem;
+    padding: 0.5rem;
+    resize: none;
+}
+
+#guestbook-name:focus,
+#guestbook-message:focus {
+    outline: none;
+}
+
+#guestbook-button {
+    background-color: #C3C7CB;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.5rem;
+    width: fit-content;
+}
+
+#guestbook-button:hover {
+    background-color: #d1d4d8;
+}
+
+#guestbook-button:active {
+    background-color: #d1d4d8;
+    border: 2px solid #6E7378;
+    border-bottom-color: white;
+    border-right-color: white;
+}
+
+.error-message {
+    color: rgb(201, 1, 1);
+    font-size: 0.9rem;
+}
+
+#comment-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid white;
+    padding-top: 1rem;
+    max-height: 47rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+}
+
+.comment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dotted rgba(0, 0, 0, 0.15);
+}
+
+.comment:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.comment-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
 }

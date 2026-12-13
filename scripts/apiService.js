@@ -27,3 +27,30 @@ async function getDiscography(artist) {
 
     return await response.json();
 }
+
+async function getComments() {
+    const config = await configPromise;
+    let response = await fetch(`${config.apiBaseUrl}/api/GetComments`);
+
+    if(!response.ok) {
+        throw new Error('Failed to fetch comments data');
+    }
+
+    return await response.json();
+}
+
+async function postComment({ name, comment }) {
+    const config = await configPromise;
+    let response = await fetch(`${config.apiBaseUrl}/api/PostComment`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, comment })
+    });
+
+    if(!response.ok) {
+        const errorBody = await response.json();
+        throw new Error(errorBody.error);
+    }
+}
