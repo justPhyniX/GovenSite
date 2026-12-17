@@ -71,9 +71,12 @@ h3 {
 }
 
 #content {
+    position: relative;
+    z-index: 1;
     border-left: 2px solid #c9b2ff7e;
     border-right: 2px solid #c9b2ff7e;
-    background-color: black;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
     overflow: hidden;
     box-sizing: border-box;
     max-width: 70rem;
@@ -127,6 +130,17 @@ h3 {
 #weather-wrap {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+}
+
+.weather-status {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+#weather-content {
+    display: flex;
     align-items: center;
     padding: 1rem 0;
     gap: 0.5rem;
@@ -480,11 +494,14 @@ h3 {
     font-size: 0.9rem;
 }
 
+.comment-section-wrap {
+    border-top: 1px solid white;
+}
+
 #comment-section {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    border-top: 1px solid white;
     padding-top: 1rem;
     max-height: 47rem;
     overflow-y: auto;
@@ -509,4 +526,130 @@ h3 {
     display: flex;
     align-items: baseline;
     gap: 0.8rem;
+}
+
+.badges {
+    display: flex;
+    padding-top: 1.5rem;
+    gap: 0.5rem;
+}
+
+.badge {
+    background-color: #C3C7CB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 8rem;
+    font-size: 0.8rem;
+    padding: 0.3rem;
+    font-weight: bold;
+}
+
+#copyright {
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0.5rem;
+    background-color: #C3C7CB;
+    padding: 0.3rem;
+    border-top: 2px solid white;
+}
+
+.ticker {
+    overflow: hidden;
+    color: #00FF40;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 30s linear infinite;
+    padding-top: 0.2rem;
+}
+
+.ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.ticker-separator {
+    color: #FFCC00;
+    font-size: 1.3rem;
+}
+
+@keyframes ticker-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.post-button-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 50%;
+}
+
+.loading-window {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #C3C7CB;
+    padding: 5rem;
+    font-size: 1.2rem;
+    gap: 1rem;
+}
+
+.failed-window {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff80;
+    background-color: #270000;
+    border: 2px dashed #5D4040;
+    padding: 5rem;
+    font-size: 1.2rem;
+    gap: 1rem;
+}
+
+.failed-window img {
+    opacity: 0.5;
+}
+
+.comment-section-status {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0 0;
+    font-size: 1.2rem;
+    gap: 1rem;
+}
+
+#comment-section-failed {
+    flex-direction: column;
+}
+
+.song-display[hidden],
+.failed-window[hidden],
+.loading-window[hidden],
+.discography-list[hidden],
+.comment-section-status[hidden],
+#weather-content[hidden],
+#weather-loading[hidden],
+#weather-error[hidden] {
+    display: none;
 }
