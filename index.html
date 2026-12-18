@@ -10,6 +10,7 @@
         <script src="/scripts/weather.js" defer></script>
         <script src="/scripts/discography.js" defer></script>
         <script src="/scripts/comments.js" defer></script>
+        <script src="/scripts/extras.js" defer></script>
 
         <title>Goven</title>
     </head>
@@ -28,30 +29,55 @@
                 </div>
             </div>
 
-            <marquee style="color: #00FF40; font-size: 1.5rem; font-weight: bold;" class="courier-new">
-                Welcome to Goven <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                Blemi$ season <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                <span class="flashing">NEW!! NEW!! NEW!!</span> <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                Athens Greece - EST. 2019 <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                Y2K compliant
-                Welcome to Goven <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                Blemi$ season <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                <span class="flashing">NEW!! NEW!! NEW!!</span> <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                Athens Greece - EST. 2019 <span style="color: #FFCC00; font-size: 1.3rem;">◆</span>
-                Y2K compliant
-            </marquee>
+            <div class="ticker courier-new">
+                <div class="ticker-track">
+                    <div class="ticker-group">
+                        <span>Welcome to Goven</span>
+                        <span class="ticker-separator">◆</span>
+                        <span>Blemi$ season</span>
+                        <span class="ticker-separator">◆</span>
+                        <span class="flashing">NEW!! NEW!! NEW!!</span>
+                        <span class="ticker-separator">◆</span>
+                        <span>Athens Greece - EST. 2019</span>
+                        <span class="ticker-separator">◆</span>
+                        <span>Y2K compliant</span>
+                        <span class="ticker-separator">◆</span>
+                    </div>
+
+                    <div class="ticker-group">
+                        <span>Welcome to Goven</span>
+                        <span class="ticker-separator">◆</span>
+                        <span>Blemi$ season</span>
+                        <span class="ticker-separator">◆</span>
+                        <span class="flashing">NEW!! NEW!! NEW!!</span>
+                        <span class="ticker-separator">◆</span>
+                        <span>Athens Greece - EST. 2019</span>
+                        <span class="ticker-separator">◆</span>
+                        <span>Y2K compliant</span>
+                        <span class="ticker-separator">◆</span>
+                    </div>
+                </div>
+            </div>
 
             <div id="main">
                 <div id="weather-wrap">
-                    <img id="weather-icon" style="width: 30px; height: auto; flex-shrink: 0;" src="" alt="">
-                    <span id="weather-temp" class="white sora" style="font-size: 1.5rem;">-</span>
+                    <div id="weather-loading" class="weather-status">
+                        <img src="/assets/icons/loading-light.gif" alt=":(">
+                    </div>
+                    <div id="weather-error" class="weather-status" hidden>
+                        <img style="width: 30px;" src="/assets/icons/failed-light.png" alt="loading weather...">
+                    </div>
+                    <div id="weather-content" hidden>
+                        <img id="weather-icon" style="width: 30px; height: auto; flex-shrink: 0;" src="/assets/icons/failed-light.png" alt="">
+                        <span id="weather-temp" class="white sora" style="font-size: 1.5rem;"></span>
+                    </div>
                 </div>
 
                 <div id="banner">
                     <img style="width: 100%;" src="/assets/banner.gif" alt="goven">
                     <div id="sub-banner">
                         <div id="sub-title">
-                            <h3 style="color: #FFD900;" class="tahoma">CREATIVE COLLECTIVE - Athens</h3>
+                            <h1 style="color: #FFD900;" class="tahoma">CREATIVE COLLECTIVE - Athens</h1>
                             <p class="white source" style="margin: 0; font-size: 1.3rem;">Rap / Grime / EDM - Since '19</p>
                         </div>
                         <a id="join-button" href="https://discord.com/invite/xXHGtCu6e8">JOIN NOW</a>
@@ -61,11 +87,20 @@
                 <div class="segment">
                     <div class="segment-title">
                         <h2 style="background-color: #FFD900;">DISCOGRAPHY</h2>
-                        <h4 class="white">RELEASES - BLEMI$</h4>
+                        <h3 class="white">RELEASES - BLEMI$</h3>
                     </div>
 
-                    <div class="song-display elevated">
-                        <img style="height: 15rem;" id="Blemis-cover">
+                    <!-- BLEMIS DISCOGRAPHY -->
+                    <div id="Blemis-latest-failed" class="failed-window tahoma" hidden>
+                        <span>Failed to load latest release</span>
+                        <img style="width: 3rem; height: 3rem;" src="/assets/icons/failed-light.png" alt=":(">
+                    </div>
+                    <div id="Blemis-latest-loading" class="elevated loading-window tahoma">
+                        <span>Loading latest release...</span>
+                        <img style="width: 3rem; height: 3rem;" src="/assets/icons/loading-dark.gif" alt="...">
+                    </div>
+                    <div id="Blemis-latest-content" class="song-display elevated" hidden>
+                        <img style="height: 15rem;" id="Blemis-cover" src="/assets/icons/failed-dark.png" alt="cover">
                         <div class="metadata">
                             <div class="latest-text">
                                 <div class="latest-top-wrap">
@@ -86,7 +121,7 @@
                             <div class="media-controls">
                                 <div class="player">
                                     <a id="Blemis-link" class="spotify-button tahoma">
-                                        <img height="20px" src="/assets/icons/play-arrow.svg" alt="play arrow">
+                                        <img height="20" src="/assets/icons/play-arrow.svg" alt="play arrow">
                                         <span style="font-weight: bold;">PLAY</span>
                                     </a>
                                     <span class="white source" style="display: flex; align-items: center;">
@@ -105,7 +140,16 @@
 
                     <div class="list-wrap">
                         <h4 class="white" style="font-family: Impact; font-size: 1.5rem;">Full Catalogue</h4>
-                        <div class="discography-list elevated">
+                        
+                        <div id="Blemis-list-failed" class="failed-window tahoma" hidden>
+                            <span>Failed to load rest of releases</span>
+                            <img style="width: 3rem; height: 3rem;" src="/assets/icons/failed-light.png" alt=":(">
+                        </div>
+                        <div id="Blemis-list-loading" class="elevated loading-window tahoma">
+                            <span>Loading rest of releases...</span>
+                            <img style="width: 3rem; height: 3rem;" src="/assets/icons/loading-dark.gif" alt="...">
+                        </div>
+                        <div id="Blemis-list-content" class="discography-list elevated" hidden>
                             <div class="list-top-bar white tahoma">
                                 Notepad - catalog.txt
                             </div>
@@ -125,8 +169,17 @@
                         <h4 class="white">RELEASES - PhyniX</h4>
                     </div>
 
-                    <div class="song-display elevated">
-                        <img style="height: 15rem;" id="PhyniX-cover">
+                    <!-- PHYNIX DISCOGRAPHY -->
+                     <div id="PhyniX-latest-failed" class="failed-window tahoma" hidden>
+                        <span>Failed to load latest release</span>
+                        <img style="width: 3rem; height: 3rem;" src="/assets/icons/failed-light.png" alt=":(">
+                    </div>
+                    <div id="PhyniX-latest-loading" class="elevated loading-window tahoma">
+                        <span>Loading latest release...</span>
+                        <img style="width: 3rem; height: 3rem;" src="/assets/icons/loading-dark.gif" alt="...">
+                    </div>
+                    <div id="PhyniX-latest-content" class="song-display elevated" hidden>
+                        <img style="height: 15rem;" id="PhyniX-cover" src="/assets/icons/failed-dark.png" alt="cover">
                         <div class="metadata">
                             <div class="latest-text">
                                 <div class="latest-top-wrap">
@@ -147,7 +200,7 @@
                             <div class="media-controls">
                                 <div class="player">
                                     <a id="PhyniX-link" class="spotify-button tahoma">
-                                        <img height="20px" src="/assets/icons/play-arrow.svg" alt="play arrow">
+                                        <img height="20" src="/assets/icons/play-arrow.svg" alt="play arrow">
                                         <span style="font-weight: bold;">PLAY</span>
                                     </a>
                                     <span class="white source" style="display: flex; align-items: center;">
@@ -167,7 +220,16 @@
 
                     <div class="list-wrap">
                         <h4 class="white" style="font-family: Impact; font-size: 1.5rem;">Full Catalogue</h4>
-                        <div class="discography-list elevated">
+
+                        <div id="PhyniX-list-failed" class="failed-window tahoma" hidden>
+                            <span>Failed to load rest of releases</span>
+                            <img style="width: 3rem; height: 3rem;" src="/assets/icons/failed-light.png" alt=":(">
+                        </div>
+                        <div id="PhyniX-list-loading" class="elevated loading-window tahoma">
+                            <span>Loading rest of releases...</span>
+                            <img style="width: 3rem; height: 3rem;" src="/assets/icons/loading-dark.gif" alt="...">
+                        </div>
+                        <div id="PhyniX-list-content" class="discography-list elevated" hidden>
                             <div class="list-top-bar white tahoma">
                                 Notepad - catalog.txt
                             </div>
@@ -186,7 +248,7 @@
                 <div class="segment">
                     <div class="segment-title">
                         <h2 style="background-color: #FF2D95;">PRESS KIT</h2>
-                        <h4 class="white">The Bios</h4>
+                        <h3 class="white">The Bios</h3>
                     </div>
                     <div class="bios-wrap">
                         <div class="bio elevated">
@@ -216,7 +278,7 @@
                 <div class="segment">
                     <div class="segment-title">
                         <h2 style="background-color: #00FFFF;">GUESTBOOK</h2>
-                        <h4 class="white">Sign it (or don't)</h4>
+                        <h3 class="white">Sign it (or don't)</h3>
                     </div>
                     <div class="guestbook elevated">
                         <div class="form-wrap">
@@ -226,7 +288,7 @@
                                     <input name="Name" id="guestbook-name" class="lowered courier-new"
                                         placeholder="anonymous"
                                         maxlength="50"
-                                        autocomplete="off"></input>
+                                        autocomplete="off">
                                 </div>
                                 <div id="message-wrap">
                                     <h4 class="tahoma" style="font-weight: bold;">Message</h4>
@@ -234,15 +296,74 @@
                                         placeholder="write something, anything, why not"
                                         maxlength="500" autocomplete="off"></textarea>
                                 </div>
-                                <button type="submit" id="guestbook-button" class="elevated tahoma">
-                                    SIGN GUESTBOOK
-                                </button>
+                                <div class="post-button-wrap">
+                                    <button type="submit" id="guestbook-button" class="elevated tahoma">
+                                        SIGN GUESTBOOK
+                                    </button>
+                                    <img id="comment-loading" src="/assets/icons/loading-dark.gif" alt="loading" hidden>
+                                </div>
                             </form>
-                            <div id="comment-section"></div>
+                            <div class="comment-section-wrap">
+                                <div id="comment-section-loading" class="comment-section-status tahoma">
+                                    <span id="comment-status-message">Loading guestbook...</span>
+                                    <img style="width: 2rem; height: 2rem;" src="/assets/icons/loading-dark.gif" alt="...">
+                                </div>
+                                <div id="comment-section-failed" class="comment-section-status tahoma" hidden>
+                                    <span>Failed to load guestbook</span>
+                                    <img style="width: 3rem; height: 3rem;" src="/assets/icons/failed-dark.png" alt=":(">
+                                </div>
+                                <div id="comment-section"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="segment">
+                    <div class="badges courier-new">
+                        <div class="badge elevated">
+                            BEST VIEWED IN NETSCAPE 4.7
+                        </div>
+                        <div class="badge elevated">
+                            Y2K COMPLIANT
+                        </div>
+                        <div class="badge elevated">
+                            MADE WITH NOTEPAD
+                        </div>
+                        <div class="badge elevated">
+                            NO COOKIES<br>(WE LIE)
+                        </div>
+                        <div class="badge elevated">
+                            98% FRAME DROPS
+                        </div>
+                        <div class="badge elevated">
+                            FLOPPY DISK INCLUDED
+                        </div>
+                        <div class="badge elevated">
+                            SIGN MY GUESTBOOK!!1
+                        </div>
+                        <div class="badge elevated">
+                            GOVERNED BY GOVEN
+                        </div>
+                    </div>
+                    <div id="copyright" class="courier-new">
+                        &copy; 2019 - <span id="current-year"></span>
+                        Goven x PhyniX · All rights reserved, no sample was harmed.
+                    </div>
+                </div>
             </div>
+
+            <footer class="tahoma">
+                <div class="lowered" style="padding: 0.2rem;">READY</div>
+                <div class="lowered" style="padding: 0.2rem; text-align: center;">
+                        GOVEN Records - Athens, GR
+                </div>
+                <div class="lowered" style="padding: 0.2rem; text-align: center;">
+                    BLEMI$ Season
+                </div>
+                <div id="clock" class="lowered" style="padding: 0.2rem; text-align: right;">--:--:--</div>
+            </footer>
         </div>
+
+        <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
     </body>
 </html>

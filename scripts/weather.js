@@ -1,5 +1,13 @@
 async function updateWeather() {
+    const weatherLoading = document.getElementById("weather-loading");
+    const weatherError = document.getElementById("weather-error");
+    const weatherContent = document.getElementById("weather-content");
+    
     try {
+        weatherLoading.hidden = false;
+        weatherError.hidden = true;
+        weatherContent.hidden = true;
+
         const data = await getWeather();
 
         const temp = data.current.temp_c;
@@ -11,8 +19,15 @@ async function updateWeather() {
         const icon = document.getElementById("weather-icon");
         icon.src = mapWeatherIcon(conditionText, isDay);
         icon.alt = conditionText;
+
+        weatherContent.hidden = false;
     } catch(ex) {
         console.error("Error updating weather:", ex);
+
+        weatherError.hidden = false;
+    }
+    finally {
+        weatherLoading.hidden = true;
     }
 }
 

@@ -1,5 +1,21 @@
 async function updateDiscography(artist) {
+    const latestLoading = document.getElementById(`${artist}-latest-loading`);
+    const latesterror = document.getElementById(`${artist}-latest-failed`);
+    const latestContent = document.getElementById(`${artist}-latest-content`);
+
+    const listLoading = document.getElementById(`${artist}-list-loading`);
+    const listError = document.getElementById(`${artist}-list-failed`);
+    const listContent = document.getElementById(`${artist}-list-content`);
+    
     try {
+        latestLoading.hidden = false;
+        latesterror.hidden = true;
+        latestContent.hidden = true;
+    
+        listLoading.hidden = false;
+        listError.hidden = true;
+        listContent.hidden = true;
+
         const discography = await getDiscography(artist);
 
         const cover = discography[0].images[1].url;
@@ -15,6 +31,10 @@ async function updateDiscography(artist) {
         document.getElementById(`${artist}-metadata-date`).textContent = `released ${releaseDate}`;
         document.getElementById(`${artist}-metadata-type`).textContent = type;
         document.getElementById(`${artist}-link`).href = link;
+
+        latestLoading.hidden = true;
+        latesterror.hidden = true;
+        latestContent.hidden = false;
 
         const listContainer = document.getElementById(`${artist}-discography-items`);
         const listDiscography = discography.slice(1, 11);
@@ -60,8 +80,21 @@ async function updateDiscography(artist) {
         footerDiv3.className = "lowered";
 
         listFooter.append(footerDiv1, footerDiv2, footerDiv3);
+
+        listError.hidden = true;
+        listContent.hidden = false;
     } catch (ex) {
         console.error(`Error fetching ${artist} discography:`, ex);
+
+        latesterror.hidden = false;
+        latestContent.hidden = true;
+        
+        listError.hidden = false;
+        listContent.hidden = true;
+    }
+    finally {
+        latestLoading.hidden = true;
+        listLoading.hidden = true;
     }
 }
 

@@ -8,14 +8,18 @@ form.addEventListener("submit", async (event) => {
     const data = new FormData(form);
     const name  = String(data.get("Name") ?? "").trim() || "anon";
     const comment = data.get("Comment").toString().trim();
+
+    const commentPostLoading = document.getElementById("comment-loading");
     
     try {
+        commentPostLoading.hidden = false;
+
         await postComment({
             name: name,
             comment: comment
         })
 
-        updateCommentSection();
+        updateCommentSection(true);
         commentSection.scrollTo({ top: 0, behavior: "smooth" });
         form.reset();
     }
@@ -26,10 +30,24 @@ form.addEventListener("submit", async (event) => {
 
         form.append(errorMessage);
     }
+    finally {
+        commentPostLoading.hidden = true;
+    }
 })
 
-async function updateCommentSection() {
+async function updateCommentSection(commentPost = false) {
+    const commentSectionLoading = document.getElementById("comment-section-loading");
+    const commentSectionError = document.getElementById("comment-section-failed");
+    const commentStatusMessage = document.getElementById("comment-status-message");
+
     try {
+        if(commentPost) {
+            commentStatusMessage.textContent = "Posting comment...";
+        }
+
+        commentSectionLoading.hidden = false;
+        commentSectionError.hidden = true;
+
         const comments = await getComments();
     
         const commentSection = document.getElementById("comment-section");
@@ -68,6 +86,11 @@ async function updateCommentSection() {
         });
     } catch (ex) {
         console.error("Error updating comments:", ex);
+
+        commentSectionError.hidden = false;
+    }
+    finally {
+        commentSectionLoading.hidden = true;
     }
 }
 
